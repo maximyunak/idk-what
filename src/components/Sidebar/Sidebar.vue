@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { colors } from '@/assets/consts'
-import TodoList from '../TodoList/TodoList.vue'
+import { colors } from '@/constants/colors'
+import TodoList from './TodoList.vue'
 </script>
 
 <template>

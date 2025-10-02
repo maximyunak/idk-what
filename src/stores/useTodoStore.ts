@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { colors } from '@/assets/consts'
+import { colors } from '@/constants/colors'
 
 interface ITodo {
   id: number
