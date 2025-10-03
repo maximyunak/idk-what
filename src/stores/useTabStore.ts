@@ -4,7 +4,6 @@ import { ref } from 'vue'
 interface ITab {
   id: number
   text: string
-  is_active: boolean
 }
 
 export const useTabStore = defineStore(
@@ -18,7 +17,13 @@ export const useTabStore = defineStore(
       }
     }
 
-    return { tabs, add }
+    const remove = (id: number) => {
+      tabs.value = tabs.value.filter((item) => item.id !== id)
+
+      // tabs.value.find((_, index) => index === id)
+    }
+
+    return { tabs, add, remove }
   },
   {
     persist: true,

@@ -1,21 +1,37 @@
 <script setup lang="ts">
 import { useTabStore } from '@/stores/useTabStore'
+import { displayPartsToString } from 'typescript'
 import { ref, computed, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 const tabStore = useTabStore()
 
 const route = useRoute()
+const router = useRouter()
 
 const paramsId = computed(() => {
   return Number(route.params.id)
 })
 const activeTab = ref<number>(0)
-// console.log('🚀 ~ activeTab:', activeTab.value)
 
 const underlineStyle = computed(() => ({
   left: `${activeTab.value * 5}rem`,
+  display: `${route.params.id ? 'block' : 'none'}`,
+  tabsLength: tabStore.tabs.length,
 }))
+
+watch(
+  () => tabStore.tabs,
+  (newTabs, oldTabs) => {
+    if (newTabs.length < oldTabs.length) {
+      if (!newTabs[activeTab.value]) {
+        activeTab.value = Math.max(0, newTabs.length - 1)
+        router.push(`/todo/${newTabs[newTabs.length - 1]?.id}`)
+      }
+    }
+  },
+  { deep: true },
+)
 
 watch(
   paramsId,
@@ -29,7 +45,6 @@ watch(
 )
 
 const change = (id: number, index: number) => {
-  // activeTab.value = id
   activeTab.value = index
 }
 </script>
@@ -44,7 +59,9 @@ const change = (id: number, index: number) => {
         class="w-20 py-2 text-center cursor-pointer transition"
         @click="change(tab.id, index)"
       >
-        {{ tab.id }} {{ tab.text }}
+        {{ tab.id }}
+
+        <button @click.stop.prevent="tabStore.remove(tab.id)">x</button>
       </RouterLink>
 
       <div
