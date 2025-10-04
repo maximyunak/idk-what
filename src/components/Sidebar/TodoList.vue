@@ -19,6 +19,6 @@ const handleAddTab = (id: number, text: string) => {
     :key="item.id"
     :class="['p-2 rounded-xl cursor-pointer transition-colors', item.colorClass, item.hoverClass]"
   >
-    <h1>{{ item.text }}</h1>
+    <h1>{{ item.id }}. {{ item.text }}</h1>
   </RouterLink>
 </template>

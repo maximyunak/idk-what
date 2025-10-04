@@ -15,7 +15,7 @@ export const useTodoStore = defineStore(
     const todos = ref<ITodo[]>([
       {
         id: 1,
-        text: 'watch anime',
+        text: 'watch ',
         done: false,
         color_id: 0,
       },
